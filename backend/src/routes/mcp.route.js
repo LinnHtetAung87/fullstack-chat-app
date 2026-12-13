@@ -1,0 +1,64 @@
+import express from "express";
+import mongoose from "mongoose";
+import User from "../models/user.model.js";
+import Message from "../models/message.model.js";
+
+// Read-only MCP server (JSON-RPC tools/list + tools/call). Counts only —
+// never returns user emails, names, or message contents.
+const router = express.Router();
+const startedAt = Date.now();
+
+const TOOLS = [
+  { name: "get_status", description: "Server status: uptime, Node version, database connection state.", inputSchema: { type: "object", properties: {} } },
+  { name: "get_stats", description: "Counts only: registered users and total messages. No user data or message contents.", inputSchema: { type: "object", properties: {} } },
+  { name: "get_info", description: "About this app: name, description, features, tech stack.", inputSchema: { type: "object", properties: {} } },
+];
+
+function result(id, data) {
+  return { jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] } };
+}
+function rpcError(id, code, message) {
+  return { jsonrpc: "2.0", id, error: { code, message } };
+}
+
+async function callTool(name) {
+  if (name === "get_status") {
+    return {
+      app: "fullstack-chat-app", ok: true,
+      uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
+      nodeVersion: process.version,
+      database: ["disconnected", "connected", "connecting", "disconnecting"][mongoose.connection.readyState] || "unknown",
+    };
+  }
+  if (name === "get_stats") {
+    if (mongoose.connection.readyState !== 1) throw new Error("Database not connected");
+    const [users, messages] = await Promise.all([User.countDocuments(), Message.countDocuments()]);
+    return { app: "fullstack-chat-app", users, messages };
+  }
+  if (name === "get_info") {
+    return {
+      app: "Realtime Chat App",
+      description: "Full-stack realtime chat application with authentication, image messages and online presence.",
+      features: ["Register / login (JWT cookies)", "Realtime messaging (Socket.io)", "Image messages (Cloudinary)", "Online users presence", "Profile pictures"],
+      stack: ["React", "Express", "MongoDB (Mongoose)", "Socket.io"],
+    };
+  }
+  return null;
+}
+
+router.post("/", async (req, res) => {
+  const { id = 1, method, params } = req.body || {};
+  try {
+    if (method === "tools/list") return res.json({ jsonrpc: "2.0", id, result: { tools: TOOLS } });
+    if (method === "tools/call") {
+      const data = await callTool(params && params.name);
+      if (data === null) return res.json(rpcError(id, -32601, "Unknown tool: " + (params && params.name)));
+      return res.json(result(id, data));
+    }
+    return res.json(rpcError(id, -32601, "Method not found: " + method));
+  } catch (e) {
+    return res.json(rpcError(id, -32000, e.message || "Tool failed"));
+  }
+});
+
+export default router;
