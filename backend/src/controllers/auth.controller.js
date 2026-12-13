@@ -3,10 +3,13 @@ import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import cloudinary from "../lib/cloudinary.js";
 
+const isNonEmptyString = (v, max = 254) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
+
 export const signup = async (req, res) => {
-  const { fullName, email, password } = req.body;
+  const { fullName, email, password } = req.body || {};
   try {
-    if (!fullName || !email || !password) {
+    // Reject non-string types (e.g. {"$gt":""}) to prevent NoSQL injection.
+    if (!isNonEmptyString(fullName, 100) || !isNonEmptyString(email) || !isNonEmptyString(password, 128)) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
@@ -48,8 +51,11 @@ export const signup = async (req, res) => {
 };
 
 export const login = async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
   try {
+    if (!isNonEmptyString(email) || !isNonEmptyString(password, 128)) {
+      return res.status(400).json({ message: "Invalid credentials" });
+    }
     const user = await User.findOne({ email });
 
     if (!user) {
@@ -87,10 +93,10 @@ export const logout = (req, res) => {
 
 export const updateProfile = async (req, res) => {
   try {
-    const { profilePic } = req.body;
+    const { profilePic } = req.body || {};
     const userId = req.user._id;
 
-    if (!profilePic) {
+    if (typeof profilePic !== "string" || !profilePic) {
       return res.status(400).json({ message: "Profile pic is required" });
     }
 
@@ -99,9 +105,16 @@ export const updateProfile = async (req, res) => {
       userId,
       { profilePic: uploadResponse.secure_url },
       { new: true }
-    );
+    ).select("-password");
 
-    res.status(200).json(updatedUser);
+    if (!updatedUser) return res.status(404).json({ message: "User not found" });
+    // Explicit fields only — never return the bcrypt password hash.
+    res.status(200).json({
+      _id: updatedUser._id,
+      fullName: updatedUser.fullName,
+      email: updatedUser.email,
+      profilePic: updatedUser.profilePic,
+    });
   } catch (error) {
     console.log("error in update profile:", error);
     res.status(500).json({ message: "Internal server error" });

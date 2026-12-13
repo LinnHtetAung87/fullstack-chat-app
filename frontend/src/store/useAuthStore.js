@@ -86,11 +86,8 @@ export const useAuthStore = create((set, get) => ({
     const { authUser } = get();
     if (!authUser || get().socket?.connected) return;
 
-    const socket = io(BASE_URL, {
-      query: {
-        userId: authUser._id,
-      },
-    });
+    // Server derives userId from the JWT cookie; never send it from client.
+    const socket = io(BASE_URL, { withCredentials: true });
     socket.connect();
 
     set({ socket: socket });

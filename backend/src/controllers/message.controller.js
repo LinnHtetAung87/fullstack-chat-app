@@ -37,7 +37,10 @@ export const getMessages = async (req, res) => {
 
 export const sendMessage = async (req, res) => {
   try {
-    const { text, image } = req.body;
+    const { text, image } = req.body || {};
+    if ((text !== undefined && typeof text !== "string") || (image !== undefined && typeof image !== "string")) {
+      return res.status(400).json({ error: "Invalid message data" });
+    }
     const { id: receiverId } = req.params;
     const senderId = req.user._id;
 
