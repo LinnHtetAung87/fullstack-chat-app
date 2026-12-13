@@ -12,7 +12,22 @@ const TOOLS = [
   { name: "get_status", description: "Server status: uptime, Node version, database connection state.", inputSchema: { type: "object", properties: {} } },
   { name: "get_stats", description: "Counts only: registered users and total messages. No user data or message contents.", inputSchema: { type: "object", properties: {} } },
   { name: "get_info", description: "About this app: name, description, features, tech stack.", inputSchema: { type: "object", properties: {} } },
+  { name: "get_message_stats", description: "Message counts only: total, today (UTC), last 24 hours and last 7 days. No message contents.", inputSchema: { type: "object", properties: {} } },
+  { name: "get_user_stats", description: "User counts only: total, new today (UTC) and new in last 7 days. No names or emails.", inputSchema: { type: "object", properties: {} } },
 ];
+
+// Both models use { timestamps: true }, so createdAt is available.
+function dayWindows(now = new Date()) {
+  const startOfTodayUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  return {
+    startOfTodayUtc,
+    last24Hours: new Date(now.getTime() - 24 * 60 * 60 * 1000),
+    last7Days: new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000),
+  };
+}
+function requireDb() {
+  if (mongoose.connection.readyState !== 1) throw new Error("Database not connected");
+}
 
 function result(id, data) {
   return { jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] } };
@@ -31,9 +46,32 @@ async function callTool(name) {
     };
   }
   if (name === "get_stats") {
-    if (mongoose.connection.readyState !== 1) throw new Error("Database not connected");
+    requireDb();
     const [users, messages] = await Promise.all([User.countDocuments(), Message.countDocuments()]);
     return { app: "fullstack-chat-app", users, messages };
+  }
+  if (name === "get_message_stats") {
+    requireDb();
+    const w = dayWindows();
+    const [total, today, last24Hours, last7Days] = await Promise.all([
+      Message.countDocuments(),
+      Message.countDocuments({ createdAt: { $gte: w.startOfTodayUtc } }),
+      Message.countDocuments({ createdAt: { $gte: w.last24Hours } }),
+      Message.countDocuments({ createdAt: { $gte: w.last7Days } }),
+    ]);
+    return { app: "fullstack-chat-app", messages: { total, today, last24Hours, last7Days },
+      todayBasis: "UTC calendar day", asOf: new Date().toISOString() };
+  }
+  if (name === "get_user_stats") {
+    requireDb();
+    const w = dayWindows();
+    const [total, newToday, newLast7Days] = await Promise.all([
+      User.countDocuments(),
+      User.countDocuments({ createdAt: { $gte: w.startOfTodayUtc } }),
+      User.countDocuments({ createdAt: { $gte: w.last7Days } }),
+    ]);
+    return { app: "fullstack-chat-app", users: { total, newToday, newLast7Days },
+      todayBasis: "UTC calendar day", asOf: new Date().toISOString() };
   }
   if (name === "get_info") {
     return {
