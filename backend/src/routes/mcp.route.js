@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import User from "../models/user.model.js";
 import Message from "../models/message.model.js";
+import { getDbHealth } from "../lib/db.js";
 
 // Read-only MCP server (JSON-RPC tools/list + tools/call). Counts only —
 // never returns user emails, names, or message contents.
@@ -43,6 +44,8 @@ async function callTool(name) {
       uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
       nodeVersion: process.version,
       database: ["disconnected", "connected", "connecting", "disconnecting"][mongoose.connection.readyState] || "unknown",
+      // Sanitized DB diagnostics (error class/category, config booleans).
+      databaseHealth: getDbHealth(),
     };
   }
   if (name === "get_stats") {

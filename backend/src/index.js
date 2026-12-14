@@ -5,7 +5,7 @@ import cors from "cors";
 
 import path from "path";
 
-import { connectDB, isDbConnected } from "./lib/db.js";
+import { connectDB, getDbHealth } from "./lib/db.js";
 
 import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
@@ -25,7 +25,18 @@ app.use(
   })
 );
 
-app.get("/api/health", (req, res) => res.status(isDbConnected() ? 200 : 503).json({ ok: isDbConnected(), database: isDbConnected() ? "connected" : "unavailable" }));
+// Liveness: process is up (use this as Render's health check path so a DB
+// outage doesn't restart-loop the service). Readiness: /api/health is 503
+// until MongoDB connects, with sanitized diagnostics (error class/category
+// and config booleans only — never the URI or any secret).
+app.get("/api/health/live", (req, res) => {
+  const health = getDbHealth();
+  res.set("Cache-Control", "no-store").status(200).json({ ok: true, database: health.database, state: health.state });
+});
+app.get("/api/health", (req, res) => {
+  const health = getDbHealth();
+  res.set("Cache-Control", "no-store").status(health.ok ? 200 : 503).json(health);
+});
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/mcp", mcpRoutes);
