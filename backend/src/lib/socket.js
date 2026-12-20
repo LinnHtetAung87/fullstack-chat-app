@@ -16,7 +16,7 @@ export const allowedOrigins = [
 ];
 export function corsOrigin(origin, callback) {
   if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-  return callback(new Error("CORS origin not allowed: " + origin));
+  return callback(null, false); // disallowed: no CORS headers, not a 500
 }
 
 const io = new Server(server, {
