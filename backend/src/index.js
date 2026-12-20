@@ -16,6 +16,23 @@ import { app, server, corsOrigin } from "./lib/socket.js";
 const PORT = process.env.PORT || 5001;
 const __dirname = path.resolve();
 
+// Security headers on every response. CSP is frame-ancestors only: the
+// bundled frontend uses inline scripts/styles, so a full CSP would break it.
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  });
+  if (req.secure || req.headers["x-forwarded-proto"] === "https") {
+    res.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
+  next();
+});
+
 app.use(express.json({ limit: "10mb" })); // profile pics / image messages are base64
 app.use(cookieParser());
 app.use(
