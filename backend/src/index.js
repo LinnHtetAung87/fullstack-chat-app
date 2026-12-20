@@ -10,7 +10,7 @@ import { connectDB, getDbHealth } from "./lib/db.js";
 import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
 import mcpRoutes from "./routes/mcp.route.js";
-import { app, server } from "./lib/socket.js";
+import { app, server, corsOrigin } from "./lib/socket.js";
 
 
 const PORT = process.env.PORT || 5001;
@@ -20,7 +20,7 @@ app.use(express.json({ limit: "10mb" })); // profile pics / image messages are b
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: corsOrigin,
     credentials: true,
   })
 );

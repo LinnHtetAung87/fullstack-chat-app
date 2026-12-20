@@ -6,9 +6,22 @@ import jwt from "jsonwebtoken";
 const app = express();
 const server = http.createServer(app);
 
+// CORS allowlist: FRONTEND_URL env (comma-separated) for split-domain
+// deploys, localhost for dev, and RENDER_EXTERNAL_URL (same-origin prod).
+// Requests with no Origin (same-origin / non-browser) are allowed.
+export const allowedOrigins = [
+  ...(process.env.FRONTEND_URL || "").split(",").map((s) => s.trim()).filter(Boolean),
+  ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL] : []),
+  "http://localhost:5173",
+];
+export function corsOrigin(origin, callback) {
+  if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+  return callback(new Error("CORS origin not allowed: " + origin));
+}
+
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:5173"],
+    origin: corsOrigin,
     credentials: true,
   },
 });
