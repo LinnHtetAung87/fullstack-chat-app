@@ -1,0 +1,14 @@
+/* Linn Upgrade Pack 2026-12-22 — toast, theme, shortcuts help, a11y */
+.lu-bar{position:fixed;left:10px;bottom:10px;z-index:99990;display:flex;gap:6px}
+.lu-btn{min-width:40px;height:40px;padding:0 10px;border-radius:20px;border:1px solid rgba(128,128,128,.45);background:rgba(20,20,28,.82);color:#fff;font-size:16px;cursor:pointer;backdrop-filter:blur(6px)}
+.lu-btn:focus-visible{outline:3px solid #6cf;outline-offset:2px}
+.lu-toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%) translateY(20px);z-index:99999;background:#16161f;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;max-width:88vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.lu-toast.show{opacity:1;transform:translateX(-50%)}
+.lu-help{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.lu-help.open{display:flex}
+.lu-help-card{background:#fff;color:#16161f;border-radius:16px;padding:22px;max-width:420px;width:100%;font-size:15px;line-height:1.7}
+.lu-help-card h3{margin:0 0 8px}
+.lu-help-card kbd{background:#eee;border:1px solid #ccc;border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit}
+html.lu-light{filter:invert(1) hue-rotate(180deg)}
+html.lu-light img,html.lu-light video,html.lu-light canvas,html.lu-light iframe{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.lu-toast{transition:none}}
