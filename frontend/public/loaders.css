@@ -1,0 +1,101 @@
+/* Linn Loaders v1 2026-12-22 - 20 CSS loading animations. External file (CSP-safe). */
+.ll{--llc:#22d3ee;--llc2:#a78bfa;--llc3:#f472b6;display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:56px;color:var(--llc)}
+.ll *{box-sizing:border-box}
+.ll-overlay{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(8,10,20,.45);backdrop-filter:blur(3px);opacity:1;transition:opacity .35s ease}
+.ll-overlay.ll-hide{opacity:0}
+.ll-card{background:rgba(15,18,34,.92);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:22px 30px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);max-width:86vw}
+.ll-card .ll-name{color:#fff;font:600 13px system-ui,sans-serif;margin-top:10px;letter-spacing:.02em}
+.ll-card .ll-sub{color:#cbd5e1;font:12px system-ui,sans-serif;margin-top:3px}
+.ll-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.ll-tile{border:1px solid rgba(127,140,170,.35);border-radius:16px;padding:18px 10px 14px;text-align:center;background:rgba(127,140,170,.08)}
+.ll-tile .ll-label{font:600 13px system-ui,sans-serif;margin-top:10px}
+.ll-tile .ll-num{opacity:.6;font-size:11px}
+.ll-tile button{margin-top:8px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(127,140,170,.5);background:transparent;color:inherit;cursor:pointer;font:12px system-ui,sans-serif}
+/* 1 Bouncing Ball */
+.ll-bouncing-ball{flex-direction:column;gap:6px}.ll-bouncing-ball i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--llc),var(--llc2));animation:llBounce .7s cubic-bezier(.28,.84,.42,1) infinite alternate}
+.ll-bouncing-ball b{width:34px;height:7px;border-radius:50%;background:rgba(0,0,0,.35);animation:llShadow .7s ease-in-out infinite alternate}
+@keyframes llBounce{from{transform:translateY(-16px)}to{transform:translateY(10px) scale(1.12,.82)}}
+@keyframes llShadow{from{transform:scaleX(.55);opacity:.35}to{transform:scaleX(1.15);opacity:.8}}
+/* 2 Spinner Arc */
+.ll-spinner-arc i{width:46px;height:46px;border-radius:50%;border:5px solid rgba(127,140,170,.25);border-top-color:var(--llc);border-right-color:var(--llc2);animation:llSpin .8s linear infinite}
+@keyframes llSpin{to{transform:rotate(360deg)}}
+/* 3 Bouncing Dots */
+.ll-bouncing-dots{gap:8px}.ll-bouncing-dots i{width:14px;height:14px;border-radius:50%;background:var(--llc);animation:llDotBounce .6s ease-in-out infinite alternate}
+.ll-bouncing-dots i:nth-child(2){background:var(--llc2);animation-delay:.15s}.ll-bouncing-dots i:nth-child(3){background:var(--llc3);animation-delay:.3s}
+@keyframes llDotBounce{from{transform:translateY(8px)}to{transform:translateY(-12px)}}
+/* 4 Pulse Rings */
+.ll-pulse-rings{position:relative;width:64px;height:64px}.ll-pulse-rings i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--llc);animation:llPulse 1.6s ease-out infinite}
+.ll-pulse-rings i:nth-child(2){animation-delay:.53s;border-color:var(--llc2)}.ll-pulse-rings i:nth-child(3){animation-delay:1.06s;border-color:var(--llc3)}
+.ll-pulse-rings b{width:14px;height:14px;border-radius:50%;background:var(--llc)}
+@keyframes llPulse{0%{transform:scale(.25);opacity:1}100%{transform:scale(1);opacity:0}}
+/* 5 Indeterminate Bar */
+.ll-indeterminate-bar{width:110px}.ll-indeterminate-bar span{display:block;width:110px;height:8px;border-radius:99px;background:rgba(127,140,170,.3);overflow:hidden;position:relative}
+.ll-indeterminate-bar i{position:absolute;top:0;left:-45%;width:45%;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--llc),var(--llc2));animation:llSlide 1.2s ease-in-out infinite}
+@keyframes llSlide{to{left:105%}}
+/* 6 Skeleton Shimmer */
+.ll-skeleton-shimmer{flex-direction:column;gap:8px;width:110px}.ll-skeleton-shimmer i{display:block;width:110px;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(127,140,170,.25) 25%,rgba(255,255,255,.75) 50%,rgba(127,140,170,.25) 75%);background-size:200% 100%;animation:llShimmer 1.3s linear infinite}
+.ll-skeleton-shimmer i:nth-child(2){width:84px}.ll-skeleton-shimmer i:nth-child(3){width:96px}
+@keyframes llShimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+/* 7 Orbit */
+.ll-orbit{position:relative;width:60px;height:60px}.ll-orbit b{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f472b6)}
+.ll-orbit span{position:absolute;inset:0;border:2px dashed rgba(127,140,170,.5);border-radius:50%;animation:llSpin 1.8s linear infinite}
+.ll-orbit span i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--llc)}
+/* 8 Equalizer Bars */
+.ll-equalizer-bars{gap:5px;align-items:flex-end;height:48px}.ll-equalizer-bars i{width:8px;height:42px;border-radius:4px;background:linear-gradient(var(--llc3),var(--llc));transform-origin:bottom;animation:llEq .7s ease-in-out infinite alternate}
+.ll-equalizer-bars i:nth-child(2){animation-delay:.12s}.ll-equalizer-bars i:nth-child(3){animation-delay:.24s}.ll-equalizer-bars i:nth-child(4){animation-delay:.36s}.ll-equalizer-bars i:nth-child(5){animation-delay:.48s}
+@keyframes llEq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+/* 9 Square Morph */
+.ll-square-morph i{width:38px;height:38px;background:linear-gradient(135deg,var(--llc),var(--llc3));animation:llMorph 1.8s ease-in-out infinite}
+@keyframes llMorph{0%,100%{border-radius:6px;transform:rotate(0) scale(1)}33%{border-radius:50%;transform:rotate(120deg) scale(.8)}66%{border-radius:18px 4px 18px 4px;transform:rotate(240deg) scale(1.1)}}
+/* 10 Wave Bars */
+.ll-wave-bars{gap:6px;align-items:center;height:48px}.ll-wave-bars i{width:7px;height:14px;border-radius:99px;background:var(--llc);animation:llWave 1s ease-in-out infinite}
+.ll-wave-bars i:nth-child(2){animation-delay:.1s;background:var(--llc2)}.ll-wave-bars i:nth-child(3){animation-delay:.2s;background:var(--llc3)}.ll-wave-bars i:nth-child(4){animation-delay:.3s;background:var(--llc2)}.ll-wave-bars i:nth-child(5){animation-delay:.4s}
+@keyframes llWave{0%,100%{height:14px}50%{height:44px}}
+/* 11 Dot Grid Wave */
+.ll-dot-grid-wave{display:grid;grid-template-columns:repeat(3,14px);gap:7px;min-width:0}.ll-dot-grid-wave i{width:14px;height:14px;border-radius:50%;background:var(--llc);animation:llGrid 1.1s ease-in-out infinite}
+.ll-dot-grid-wave i:nth-child(2),.ll-dot-grid-wave i:nth-child(4){animation-delay:.12s;background:var(--llc2)}
+.ll-dot-grid-wave i:nth-child(3),.ll-dot-grid-wave i:nth-child(5),.ll-dot-grid-wave i:nth-child(7){animation-delay:.24s;background:var(--llc3)}
+.ll-dot-grid-wave i:nth-child(6),.ll-dot-grid-wave i:nth-child(8){animation-delay:.36s;background:var(--llc2)}
+.ll-dot-grid-wave i:nth-child(9){animation-delay:.48s}
+@keyframes llGrid{0%,100%{transform:scale(.55);opacity:.45}50%{transform:scale(1.2);opacity:1}}
+/* 12 Infinity Trail */
+.ll-infinity-trail svg{width:96px;height:48px;overflow:visible}.ll-infinity-trail path{fill:none;stroke:var(--llc);stroke-width:5;stroke-linecap:round;stroke-dasharray:60 190;animation:llInf 1.7s linear infinite}
+.ll-infinity-trail path.ll-inf-bg{stroke:rgba(127,140,170,.3);stroke-dasharray:none;animation:none}
+@keyframes llInf{to{stroke-dashoffset:-250}}
+/* 13 Flipping Square */
+.ll-flipping-square{perspective:220px}.ll-flipping-square i{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--llc2),var(--llc));animation:llFlip 1.4s ease-in-out infinite}
+@keyframes llFlip{0%{transform:rotateX(0) rotateY(0)}50%{transform:rotateX(180deg) rotateY(0)}100%{transform:rotateX(180deg) rotateY(180deg)}}
+/* 14 Gradient Ring */
+.ll-gradient-ring i{width:48px;height:48px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--llc),var(--llc2),var(--llc3),transparent);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:llSpin .9s linear infinite}
+/* 15 Typing Dots */
+.ll-typing-dots span{display:inline-flex;gap:6px;background:rgba(127,140,170,.22);padding:14px 18px;border-radius:20px 20px 20px 6px}
+.ll-typing-dots i{width:10px;height:10px;border-radius:50%;background:currentColor;animation:llType 1s ease-in-out infinite}
+.ll-typing-dots i:nth-child(2){animation-delay:.18s}.ll-typing-dots i:nth-child(3){animation-delay:.36s}
+@keyframes llType{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+/* 16 Spoke Spinner */
+.ll-spoke-spinner{position:relative;width:52px;height:52px;animation:llSpin 1.1s linear infinite}
+.ll-spoke-spinner i{position:absolute;left:50%;top:50%;width:5px;height:15px;margin:-26px 0 0 -2.5px;border-radius:99px;background:var(--llc);transform-origin:50% 26px}
+.ll-spoke-spinner i:nth-child(2){transform:rotate(45deg);opacity:.85}.ll-spoke-spinner i:nth-child(3){transform:rotate(90deg);opacity:.7}
+.ll-spoke-spinner i:nth-child(4){transform:rotate(135deg);opacity:.58}.ll-spoke-spinner i:nth-child(5){transform:rotate(180deg);opacity:.46}
+.ll-spoke-spinner i:nth-child(6){transform:rotate(225deg);opacity:.35}.ll-spoke-spinner i:nth-child(7){transform:rotate(270deg);opacity:.25}
+.ll-spoke-spinner i:nth-child(8){transform:rotate(315deg);opacity:.16}
+/* 17 Percent Bar */
+.ll-percent-bar{flex-direction:column;gap:7px;width:120px}.ll-percent-bar span{display:block;width:120px;height:10px;border-radius:99px;background:rgba(127,140,170,.3);overflow:hidden}
+.ll-percent-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#34d399,var(--llc));animation:llPercent 2.2s ease-in-out infinite}
+.ll-percent-bar b{font:700 14px system-ui,sans-serif;color:inherit}
+@keyframes llPercent{0%{width:0}70%{width:88%}100%{width:100%}}
+/* 18 Chasing Squares */
+.ll-chasing-squares{position:relative;width:56px;height:56px;animation:llSpin 2.4s linear infinite}
+.ll-chasing-squares i{position:absolute;width:20px;height:20px;border-radius:5px;background:var(--llc);animation:llChase 1.2s ease-in-out infinite alternate}
+.ll-chasing-squares i:nth-child(1){top:0;left:0}.ll-chasing-squares i:nth-child(2){top:0;right:0;background:var(--llc2);animation-delay:.3s}
+.ll-chasing-squares i:nth-child(3){bottom:0;right:0;background:var(--llc3);animation-delay:.6s}.ll-chasing-squares i:nth-child(4){bottom:0;left:0;background:#fbbf24;animation-delay:.9s}
+@keyframes llChase{from{transform:scale(.55) rotate(0)}to{transform:scale(1.08) rotate(90deg)}}
+/* 19 Text Shimmer */
+.ll-text-shimmer b{font:800 24px system-ui,sans-serif;letter-spacing:.04em;background:linear-gradient(90deg,rgba(127,140,170,.55) 25%,var(--llc) 50%,rgba(127,140,170,.55) 75%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:llShimmer 1.5s linear infinite}
+/* 20 Battery Charge */
+.ll-battery-charge{gap:0}.ll-battery-charge span{position:relative;display:block;width:86px;height:42px;border:4px solid currentColor;border-radius:10px;overflow:hidden;background:rgba(127,140,170,.15)}
+.ll-battery-charge span::after{content:"";position:absolute;right:-13px;top:10px;width:6px;height:16px;border-radius:3px;background:currentColor}
+.ll-battery-charge i{display:block;height:100%;width:12%;background:linear-gradient(90deg,#facc15,#34d399);animation:llBattery 2s ease-in-out infinite}
+.ll-battery-charge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#111827;text-shadow:0 0 4px #fff}
+@keyframes llBattery{0%{width:10%}60%{width:78%}100%{width:100%}}
+@media (prefers-reduced-motion:reduce){.ll *,.ll-overlay{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
